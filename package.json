@@ -1,0 +1,36 @@
+{
+  "name": "ai-dev",
+  "version": "0.1.0",
+  "description": "CLI tool to deploy Claude agent, skill, and config templates into a project",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "ai-dev": "dist/index.js"
+  },
+  "files": [
+    "dist/",
+    "templates/"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "pnpm run build"
+  },
+  "keywords": [
+    "claude",
+    "ai",
+    "agent",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^13.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
