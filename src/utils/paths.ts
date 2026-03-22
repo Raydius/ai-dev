@@ -7,6 +7,45 @@ export interface FileMapping {
   destination: string;
 }
 
+interface TemplateMappingDef {
+  source: string;
+  destination: string;
+  pattern?: "*.md" | "**";
+}
+
+/**
+ * Template mapping definitions.
+ * Each entry maps a template source to its install destination.
+ * Edit this array to add/remove/change template mappings.
+ */
+const TEMPLATE_MAPPINGS: TemplateMappingDef[] = [
+  // Agents: templates/agents/*.md → .claude/agents/*.md
+  { source: "agents", destination: ".claude/agents", pattern: "*.md" },
+
+  // Skills: templates/skills/*.md → .claude/skills/*.md
+  { source: "skills", destination: ".claude/skills", pattern: "*.md" },
+
+  // Backlog: templates/backlog/** → docs/TODO/backlog/**
+  { source: "backlog", destination: "docs/TODO/backlog", pattern: "**" },
+
+  // Single-file mappings
+  { source: "CLAUDE.md", destination: "CLAUDE.md" },
+  { source: "settings.json", destination: ".claude/settings.json" },
+];
+
+function walkDirRecursive(dir: string): string[] {
+  const files: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...walkDirRecursive(fullPath));
+    } else {
+      files.push(fullPath);
+    }
+  }
+  return files;
+}
+
 export function resolveTemplatePath(): string {
   const __filename = fileURLToPath(import.meta.url);
   const __dirname = path.dirname(__filename);
@@ -20,48 +59,37 @@ export function resolveTargetPaths(
 ): FileMapping[] {
   const mappings: FileMapping[] = [];
 
-  // Scan agents/*.md
-  const agentsDir = path.join(templateDir, "agents");
-  if (fs.existsSync(agentsDir)) {
-    for (const file of fs.readdirSync(agentsDir)) {
-      if (file.endsWith(".md")) {
+  for (const def of TEMPLATE_MAPPINGS) {
+    const sourcePath = path.join(templateDir, def.source);
+
+    if (!fs.existsSync(sourcePath)) continue;
+
+    if (!def.pattern) {
+      // Single-file mapping
+      mappings.push({
+        source: sourcePath,
+        destination: path.join(targetDir, def.destination),
+      });
+    } else if (def.pattern === "*.md") {
+      // Flat scan for .md files
+      for (const file of fs.readdirSync(sourcePath)) {
+        if (file.endsWith(".md")) {
+          mappings.push({
+            source: path.join(sourcePath, file),
+            destination: path.join(targetDir, def.destination, file),
+          });
+        }
+      }
+    } else if (def.pattern === "**") {
+      // Recursive copy preserving directory structure
+      for (const filePath of walkDirRecursive(sourcePath)) {
+        const relPath = path.relative(sourcePath, filePath);
         mappings.push({
-          source: path.join(agentsDir, file),
-          destination: path.join(targetDir, ".claude", "agents", file),
+          source: filePath,
+          destination: path.join(targetDir, def.destination, relPath),
         });
       }
     }
-  }
-
-  // Scan skills/*.md
-  const skillsDir = path.join(templateDir, "skills");
-  if (fs.existsSync(skillsDir)) {
-    for (const file of fs.readdirSync(skillsDir)) {
-      if (file.endsWith(".md")) {
-        mappings.push({
-          source: path.join(skillsDir, file),
-          destination: path.join(targetDir, ".claude", "skills", file),
-        });
-      }
-    }
-  }
-
-  // CLAUDE.md → project root
-  const claudeMd = path.join(templateDir, "CLAUDE.md");
-  if (fs.existsSync(claudeMd)) {
-    mappings.push({
-      source: claudeMd,
-      destination: path.join(targetDir, "CLAUDE.md"),
-    });
-  }
-
-  // settings.json → .claude/settings.json
-  const settingsJson = path.join(templateDir, "settings.json");
-  if (fs.existsSync(settingsJson)) {
-    mappings.push({
-      source: settingsJson,
-      destination: path.join(targetDir, ".claude", "settings.json"),
-    });
   }
 
   return mappings;
