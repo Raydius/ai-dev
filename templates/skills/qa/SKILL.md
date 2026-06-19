@@ -24,6 +24,6 @@ Use the Agent tool with `subagent_type: "task-closer"` and pass a prompt like:
 
 Use `mode: "bypassPermissions"` so the agent can work autonomously.
 
-## Step 2 — Address any Discoveries
+## Step 3 — Address any Discoveries
 
 For ANY discovered shortcomings or recommendations **no matter how small or minor** that the task-closer agent found, use the Agent tool with `subagent_type: "task-writer"` to investigate EACH issue.

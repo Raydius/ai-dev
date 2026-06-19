@@ -2,7 +2,7 @@
 id: TASK-XXX
 title: ''
 investigation: INV-XXX # source investigation that spawned this task
-status: planned # planned | in-progress | blocked | done
+status: PLANNED # PLANNED | IN-PROGRESS | BLOCKED | DONE | FAIL | SUPERSEDED | CANCELLED | OBSOLETE
 priority: medium # critical | high | medium | low
 blocked_by: [] # e.g. [TASK-001] if this depends on another task
 date_created: YYYY-MM-DD
@@ -21,16 +21,18 @@ files: # primary files/modules this task touches
   However, the `investigation` field links back to the full strategic
   analysis for anyone who wants the deeper "why".
 
-  When complete: set status to `done`, fill date_completed, and move
-  to archive/.
+  When complete: set status to `DONE`, fill `date_completed`, rename
+  the file's status segment, and move into `docs/TODO/pending_qa/tasks/`
+  for QA review.
 -->
 
 ## What
 
 <!-- 1-3 sentences: what this task accomplishes. Be specific about
-     the change, not vague ("Fix block timing" ❌  →  "Refactor
-     END_OF_TURN hook to resolve powers by priority instead of
-     registration order" ✅) -->
+     the change, not vague.
+       ❌ "Fix cache timing"
+       ✅ "Move the optimistic cache patch into the mutation's `onMutate`
+           callback so it runs before the auth refresh middleware fires" -->
 
 ## Why
 
@@ -57,24 +59,24 @@ See [INV-XXX](../investigations/INV-XXX_description.md).
 ## Browser Verification (web UI tasks)
 
 <!--
-  MANDATORY for any task that touch web workflows or interfaces.
-  Skip this section ONLY for tasks that have zero console UI impact
-  (pure C++, pure ML training, pure config changes with no console consumer).
+  REQUIRED for any task that touches web UI / user-facing pages.
+  Skip this section ONLY for tasks that have zero UI impact (pure
+  backend, infra, schema, config changes with no UI consumer).
 
   Steps:
-  1. Ensure the web server is running (start it if not)
-  2. Navigate to the affected page(s)
-  3. Verify the page renders without errors
-  4. Exercise the specific feature changed by this task
-  5. Take a screenshot or accessibility snapshot as evidence
-  6. If ANY runtime error occurs, the task is NOT done — fix it first
+  1. Ensure the dev server is running (start it if not).
+  2. Navigate to the affected page(s).
+  3. Verify the page renders without errors (no red console).
+  4. Exercise the specific feature changed by this task.
+  5. Take a screenshot or accessibility snapshot as evidence.
+  6. If ANY runtime error occurs, the task is NOT done — fix it first.
 
-  Browser testing catches: import errors, NiceGUI widget crashes,
+  Browser testing catches: import errors, hydration mismatches,
   wrong API endpoints, missing dependencies, layout breaks, and
   feature regressions that static analysis cannot detect.
 -->
 
-- [ ] Console started and affected page(s) loaded without errors
+- [ ] Dev server started and affected page(s) loaded without errors
 - [ ] Changed feature exercised (clicked buttons, verified data displays, etc.)
 - [ ] Screenshot or snapshot taken as evidence
 

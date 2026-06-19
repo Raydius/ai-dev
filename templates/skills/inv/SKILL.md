@@ -1,6 +1,6 @@
 ---
 name: inv
-description: Launch task-writer to investigate a bug or issue (e.g. /inv whirlwind hits 0 times with 1 energy)
+description: Launch task-writer to investigate a bug or issue (e.g. /inv saving a task silently drops its due date)
 argument-hint: '<description of the bug or issue>'
 disable-model-invocation: true
 ---

@@ -26,13 +26,18 @@ This copies the bundled templates into your project:
 
 ```
 your-project/
-├── CLAUDE.md                   # Project conventions for Claude
+├── CLAUDE.md                   # Project conventions for Claude (incl. agent workflow contract)
+├── docs/
+│   └── TODO/
+│       └── backlog/            # Investigation + task templates (INV/TASK lifecycle)
+│           ├── investigations/_TEMPLATE.md
+│           └── tasks/_TEMPLATE.md
 └── .claude/
     ├── settings.json           # Claude Code settings
     ├── agents/                 # Agent definitions
     │   └── *.md
     └── skills/                 # Skill definitions (slash commands)
-        └── *.md
+        └── <name>/SKILL.md
 ```
 
 ### Options
@@ -61,7 +66,8 @@ ai-dev install --force
 Place your own definitions in the `templates/` directory:
 
 - `templates/agents/*.md` — Agent definitions
-- `templates/skills/*.md` — Skill definitions
+- `templates/skills/<name>/SKILL.md` — Skill definitions
+- `templates/backlog/**` — Investigation/task document templates (installed to `docs/TODO/backlog/`)
 - `templates/CLAUDE.md` — Base CLAUDE.md
 - `templates/settings.json` — Default settings
 

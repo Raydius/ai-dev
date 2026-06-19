@@ -22,8 +22,10 @@ const TEMPLATE_MAPPINGS: TemplateMappingDef[] = [
   // Agents: templates/agents/*.md → .claude/agents/*.md
   { source: "agents", destination: ".claude/agents", pattern: "*.md" },
 
-  // Skills: templates/skills/*.md → .claude/skills/*.md
-  { source: "skills", destination: ".claude/skills", pattern: "*.md" },
+  // Skills: templates/skills/<name>/SKILL.md → .claude/skills/<name>/SKILL.md
+  // Skills live in per-skill subdirectories, so this must be a recursive
+  // copy — a flat "*.md" scan matches nothing and silently installs no skills.
+  { source: "skills", destination: ".claude/skills", pattern: "**" },
 
   // Backlog: templates/backlog/** → docs/TODO/backlog/**
   { source: "backlog", destination: "docs/TODO/backlog", pattern: "**" },

@@ -1,13 +1,12 @@
 ---
 id: INV-XXX
 title: ''
-reported_bug: ''
+reported_bug_or_feature: ''
 date: YYYY-MM-DD
-source_evolution: # EVO-XXX if this investigation was created based on a recommendation from an EVO report
 status: active # active | tasks-created | superseded
 superseded_by: # INV-XXX if this investigation was replaced
 tasks_spawned: [] # e.g. [TASK-001, TASK-002]
-gemini_reviewed: false
+gemini_reviewed: false # may stay false on Tier-1 trivial fixes when the Gemini Review section records "Waived — Tier 1 (rationale)"
 root_cause_category: '' # wrong-mental-model | architectural-shortcoming | order-of-operations | missing-edge-case | wrong-abstraction | silent-failure
 affects: # high-level systems impacted
   - ''
@@ -24,31 +23,32 @@ affects: # high-level systems impacted
   Tasks spawned from this investigation live in ../tasks/ and link
   back here via their `investigation` frontmatter field.
 
-  Do NOT delete completed investigations — move them to archive/.
-  They are institutional knowledge the task-writer's memory references.
+  Do NOT delete completed investigations — move them to completed/ or
+  archived/. They are institutional knowledge the task-writer's memory
+  references.
 -->
 
-## Bug Report
+## Bug Report / Feature Request
 
 ### Observed Behavior
 
 <!-- What is the negative or incomplete experience that needs addressing?
 
-     Fully capture the detrimental user experience: slow performance,
-     inaccurate gameplay, etc.
+     Capture the detrimental experience: incorrect output, slow performance,
+     missing functionality, etc.
 
      What actually happened during interactive testing. Be specific about
-     the game state: cards played, relics held, enemy state, ascension level, etc. -->
+     the context: inputs, environment, configuration, sequence of actions. -->
 
 ### Expected Behavior
 
-<!-- What the real Slay the Spire game does in this situation.
-     Cite sources if you looked anything up (wiki, game code, video). -->
+<!-- What should have happened. Cite sources if you looked anything up
+     (specs, upstream library docs, RFCs, prior conversations). -->
 
 ### Reproduction Context
 
-<!-- Deterministic or conditional? Which characters, ascension levels,
-     or game states trigger this? -->
+<!-- Deterministic or conditional? Which environments, configurations,
+     or input states trigger this? -->
 
 ---
 
@@ -78,10 +78,10 @@ affects: # high-level systems impacted
 
 ## Blast Radius
 
-<!-- Every area affected by the same root cause. There is always at least one
-     beyond the reported bug. List them with a brief explanation of HOW each
-     is affected. Think across: cards, relics, potions, powers, enemies, events,
-     characters, ascension levels, combat vs out-of-combat. -->
+<!-- Every area affected by the same root cause. There is almost always at
+     least one beyond the reported bug. List them with a brief explanation
+     of HOW each is affected. Think across: modules, layers, environments,
+     call sites, configurations, and shared state. -->
 
 1. **[Area]** — [How it's affected by the same root cause]
 2. **[Area]** — [How it's affected by the same root cause]
@@ -113,13 +113,7 @@ affects: # high-level systems impacted
 ### User-Stated Design Decisions
 
 <!-- Every design decision the user provided, with their rationale.
-     These are requirements, not suggestions.
-
-     Example:
-     - **Per-phase handler dropdowns** — each game phase gets its own handler
-       selector because the user needs to isolate which phase is failing.
-     - **"AlphaZero (instinct)" not "Neural Network (single forward pass)"** —
-       named by the training pipeline stage it validates, not the implementation. -->
+     These are requirements, not suggestions. -->
 
 1. **[Decision]** — [Rationale]
 
@@ -135,11 +129,7 @@ affects: # high-level systems impacted
 
 ### Explicit Rejections
 
-<!-- What the user said NOT to do, and why. These prevent regression.
-
-     Example:
-     - Do NOT use a single engine dropdown — it hides which phase is failing.
-     - Do NOT show filenames as checkpoint labels — meaningless to the user. -->
+<!-- What the user said NOT to do, and why. These prevent regression. -->
 
 ---
 
@@ -164,15 +154,20 @@ affects: # high-level systems impacted
 
 ## Gemini Review
 
-**Reviewed:** <!-- yes | no -->
+<!-- Mandatory for Tier 2/3 investigations. A Tier-1 trivial fix (copy/style/
+     one-file change, no behavior fork) may instead record:
+     "Waived — Tier 1 (<one-line rationale>)" and keep gemini_reviewed: false. -->
+
+**Reviewed:** <!-- yes | no | waived (Tier 1) -->
 **Date:**
 
 ### Gemini's Feedback
 
-<!-- Paste or summarize Gemini's response to the three validation questions:
+<!-- Paste or summarize Gemini's response to the validation questions:
      1. Is there a better approach to fixing the root cause?
      2. Did I miss any affected areas in the blast radius?
-     3. Are there any risks or edge cases my plan doesn't account for? -->
+     3. Are there any risks or edge cases my plan doesn't account for?
+     4. How have others addressed a similar issue? -->
 
 ### Revisions Made
 
@@ -181,10 +176,10 @@ affects: # high-level systems impacted
 
 ---
 
-## Game Documentation Updates
+## Documentation Updates
 
-<!-- Did this investigation reveal incorrect or missing game mechanic
-     documentation in docs/GAME/? List files updated. -->
+<!-- Did this investigation reveal incorrect or missing documentation
+     under docs/, README.md, or CLAUDE.md? List files updated. -->
 
 - [ ] No updates needed
 - [ ] Updated: <!-- list files -->
